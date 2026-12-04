@@ -22,7 +22,7 @@
   <form id="task-form">
     <input id="title" placeholder="Task title" required>
     <input id="description" placeholder="Description">
-    <select id="category"></select>
+    <select id="category" required></select>
     <button type="submit">Add task</button>
   </form>
 
@@ -55,10 +55,10 @@ function show(msg) { $('status').textContent = msg; }
 
 async function loadCategories() {
   const categories = await api('/api/categories');
-  [['category', 'No category'], ['filter-category', 'All categories']].forEach(([id, firstLabel]) => {
+  [['category', null], ['filter-category', 'All categories']].forEach(([id, firstLabel]) => {
     const select = $(id);
     select.innerHTML = '';
-    select.append(new Option(firstLabel, ''));
+    if (firstLabel) select.append(new Option(firstLabel, ''));
     // new Option(text, value) sets text safely (no HTML injection)
     categories.forEach(c => select.append(new Option(c.name, c.id)));
   });
@@ -118,7 +118,7 @@ $('task-form').addEventListener('submit', async e => {
   try {
     await api('/api/tasks', { method: 'POST', body: JSON.stringify({
       title: $('title').value, description: $('description').value,
-      completed: false, categoryId: $('category').value ? Number($('category').value) : null }) });
+      completed: false, categoryId: Number($('category').value) }) });
     $('task-form').reset();
     loadTasks();
   } catch (err) { show('Error: ' + err.message); }

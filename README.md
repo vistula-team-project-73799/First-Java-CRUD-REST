@@ -108,7 +108,7 @@ Request (POST / PUT):
 ```json
 { "title": "Write README", "description": "Document the API", "completed": false, "categoryId": 1 }
 ```
-`title` is required (max 200 characters). `categoryId` is optional but, if given, must exist.
+`title` is required (max 200 characters). `categoryId` is required and must exist (every task belongs to one category).
 
 Response:
 ```json
@@ -141,7 +141,7 @@ All requests are also in [`doc/requests.http`](doc/requests.http) (IntelliJ IDEA
 
 ## Testing
 
-- Automated: `./mvnw test` runs `TaskApiTest` (14 tests: CRUD, filters, 400/404 errors, `/api/info`).
+- Automated: `./mvnw test` runs `TaskApiTest` (15 tests: CRUD, filters, 400/404 errors, `/api/info`).
 - Manual: `doc/requests.http`; screenshots are in [`doc/`](doc/).
 
 ## Team collaboration

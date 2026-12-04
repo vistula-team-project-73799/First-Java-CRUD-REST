@@ -1,6 +1,7 @@
 package com.vistula.taskmanager.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 /**
@@ -18,6 +19,8 @@ public record TaskRequest(
 
         Boolean completed,
 
+        // Every task belongs to exactly one category (tasks.category_id is NOT NULL in the database)
+        @NotNull(message = "categoryId is required")
         Long categoryId
 ) {
 }

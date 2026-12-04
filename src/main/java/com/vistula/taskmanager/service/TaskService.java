@@ -55,7 +55,7 @@ public class TaskService {
                 request.title().trim(),
                 request.description(),
                 Boolean.TRUE.equals(request.completed()), // null -> false
-                findCategoryOrNull(request.categoryId()));
+                findCategory(request.categoryId()));
         return TaskResponse.from(taskRepository.save(task));
     }
 
@@ -66,7 +66,7 @@ public class TaskService {
         task.setTitle(request.title().trim());
         task.setDescription(request.description());
         task.setCompleted(Boolean.TRUE.equals(request.completed()));
-        task.setCategory(findCategoryOrNull(request.categoryId()));
+        task.setCategory(findCategory(request.categoryId()));
         return TaskResponse.from(taskRepository.save(task));
     }
 
@@ -83,11 +83,8 @@ public class TaskService {
                 .orElseThrow(() -> new NotFoundException("Task " + id + " not found"));
     }
 
-    /** A task may have no category. If an id is given, it must exist -> otherwise 400. */
-    private Category findCategoryOrNull(Long categoryId) {
-        if (categoryId == null) {
-            return null;
-        }
+    /** The category must exist, otherwise 400 Bad Request (the id itself is checked by @NotNull). */
+    private Category findCategory(Long categoryId) {
         return categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new BadRequestException("Category " + categoryId + " does not exist"));
     }

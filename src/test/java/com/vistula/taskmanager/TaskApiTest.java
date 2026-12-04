@@ -87,6 +87,14 @@ class TaskApiTest {
     }
 
     @Test
+    void createTaskWithoutCategoryReturns400() throws Exception {
+        String body = "{\"title\":\"No category\"}";
+        mvc.perform(post("/api/tasks").contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.categoryId", is("categoryId is required")));
+    }
+
+    @Test
     void updateTaskReturns200() throws Exception {
         String body = "{\"title\":\"Updated\",\"description\":null,\"completed\":true,\"categoryId\":3}";
         mvc.perform(put("/api/tasks/2").contentType(MediaType.APPLICATION_JSON).content(body))
@@ -98,7 +106,7 @@ class TaskApiTest {
 
     @Test
     void updateMissingTaskReturns404() throws Exception {
-        String body = "{\"title\":\"Updated\"}";
+        String body = "{\"title\":\"Updated\",\"categoryId\":1}";
         mvc.perform(put("/api/tasks/9999").contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isNotFound());
     }
