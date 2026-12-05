@@ -95,7 +95,7 @@ Database     (H2 or PostgreSQL)
 | GET | `/api/categories/{id}` | One category | 200 | 404 |
 | POST | `/api/categories` | Create a category | 201 | 400 |
 | GET | `/api/info` | Student ID, application name, version (no authentication) | 200 | |
-| GET | `/api/tasks/statistics` | Statistics – implemented by my teammate via Pull Request | 200 | |
+| GET | `/api/tasks/statistics` | `totalTasks` + `contributorStudentId` – implemented by my teammate (72011) via Pull Request | 200 | |
 
 Filters can be combined: `/api/tasks?categoryId=1&completed=false`.
 
@@ -146,7 +146,17 @@ All requests are also in [`doc/requests.http`](doc/requests.http) (IntelliJ IDEA
 
 ## Team collaboration
 
-| Pull Request | Description |
+Teammate: student **72011** ([vistula-team-project-72011](https://github.com/vistula-team-project-72011)).
+
+| Merged Pull Request | Description |
 |---|---|
-| _link to merged PR in this repository_ | Teammate added `GET /api/tasks/statistics` |
-| _link to merged PR in teammate's repository_ | I added the equivalent statistics endpoint to my teammate's repository |
+| [vistula-team-project-73799/First-Java-CRUD-REST#1](https://github.com/vistula-team-project-73799/First-Java-CRUD-REST/pull/1) | Teammate (72011) added `GET /api/tasks/statistics` to this repository; reviewed, tested locally and merged by me |
+| [vistula-team-project-72011/First-Java-CRUD-REST#1](https://github.com/vistula-team-project-72011/First-Java-CRUD-REST/pull/1) | I (73799) added the equivalent `GET /api/customers/statistics` to my teammate's repository |
+
+Statistics endpoint response (calculated with `taskRepository.count()`, not hardcoded):
+
+```json
+{ "totalTasks": 4, "contributorStudentId": "72011" }
+```
+
+Screenshot: [`doc/11-statistics.png`](doc/11-statistics.png)
